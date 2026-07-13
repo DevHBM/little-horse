@@ -195,7 +195,9 @@ function renderVendedores() {
             </div>
             <div class="progress-container">
                 <div class="progress-track racing" style="width: ${progressPercent}%">
-                    <span class="horse">🚗</span>
+                    <span class="horse">
+                        <img src="./carro-esporte.png" alt="Carro esporte">
+                    </span>
                 </div>
             </div>
             <div class="sales-count">${vendedor.vendas}</div>
