@@ -1,67 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Corrida dos Vendedores - Little Horse</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <div class="container">
-            <header><img src="logo.png" alt="" height="100px">
-                <h1>🏆 Ranking dos Regionais da HBM Brasil 🏆</h1>
-                <p>Acompanhe seus regionais!</p>
-            </header>           
+      <header>
+        <img src="logo.png" alt="" height="100px" />
+        <h1>🏆 Ranking dos Regionais da HBM Brasil 🏆</h1>
+        <p>Acompanhe seus regionais!</p>
+      </header>
 
-            <!-- Aba da Corrida -->
-            <div id="race-tab" class="tab-content active">
-                <div class="race-field">
-                    <!-- Linha de largada -->
-                    <div class="start-line">
-                        <div class="start-banner">LARGADA</div>
-                    </div>
-                    
-                    <!-- Pista de corrida -->
-                    <div class="race-track">
-                        <div class="track-grass track-grass-top"></div>
-                        
-                        <div class="track-lanes">
-                            <div class="track-header">
-                                <div class="classification-info">🏆 Posição</div>
-                                <div class="vendor-info">Vendedores</div>
-                                <div class="progress-info">Classificação</div>
-                                <div class="sales-info">Vendas</div>
-                            </div>
-                            
-                            <div id="race-lanes">
-                                <!-- Os vendedores serão inseridos aqui via JavaScript -->
-                            </div>
-                        </div>
-                        
-                        <div class="track-grass track-grass-bottom"></div>
-                    </div>
-                    
-                    <!-- Linha de chegada -->
-                    <div class="finish-line">
-                        <div class="finish-banner">CHEGADA</div>
-                        <div class="checkered-flag">🏁</div>
-                    </div>
-                </div>
+      <!-- Aba da Corrida -->
+      <div id="race-tab" class="tab-content active">
+        <div class="race-field">
+          <!-- Linha de largada -->
+          <div class="start-line">
+            <div class="start-banner">LARGADA</div>
+          </div>
+
+          <!-- Pista de corrida -->
+          <div class="race-track">
+            <div class="track-grass track-grass-top"></div>
+
+            <div class="track-lanes">
+              <div class="track-header">
+                <div class="classification-info">🏆 Posição</div>
+                <div class="vendor-info">Vendedores</div>
+                <div class="progress-info">Classificação</div>
+                <div class="sales-info">Vendas</div>
+              </div>
+
+              <div id="race-lanes">
+                <!-- Os vendedores serão inseridos aqui via JavaScript -->
+              </div>
             </div>
 
-            <div class="stats">
-                <div class="stat-card">
-                    <h3>🥇 Líder</h3>
-                    <p id="leader">-</p>
-                </div>
-                <!--<div class="stat-card">
-                    <h3>📈 Total de Vendas</h3>
-                    <p id="totalSales">-</p>
-                </div>-->
-            </div>
+            <div class="track-grass track-grass-bottom"></div>
+          </div>
+          <!-- Controle de quantidade exibida -->
+          <div class="display-limit-control" style="margin: 10px 0">
+            <label for="display-limit" style="margin-right: 8px"
+              >Mostrar:</label
+            >
+            <select id="display-limit">
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="all">Todos</option>
+            </select>
+          </div>
+          <!-- Linha de chegada -->
+          <div class="finish-line">
+            <div class="finish-banner">CHEGADA</div>
+            <div class="checkered-flag">🏁</div>
+          </div>
         </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3>🥇 Líder</h3>
+          <p id="leader">-</p>
+        </div>
+        <div class="stat-card">
+          <h3>📈 Total de Vendas</h3>
+          <p id="totalSales">-</p>
+        </div>
+      </div>
+    </div>
 
     <script src="script-sheets.js"></script>
     <script src="script-viewer.js"></script>
-</body>
+  </body>
 </html>

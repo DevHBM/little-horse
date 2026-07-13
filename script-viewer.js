@@ -1,5 +1,6 @@
 // Script simplificado para visualização da corrida (consumindo dados do JSON)
 let vendedoresData = [];
+let displayLimit = 10; // novo: limite padrão de exibição
 
 // Cores para os avatares - Paleta Azul, Vermelho e Branco
 const avatarColors = [
@@ -29,6 +30,18 @@ const PLANILHA_CONFIG = {
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', async function() {
+    // novo: configurar seletor de limite de exibição
+    const limitSelect = document.getElementById('display-limit');
+    if (limitSelect) {
+        // inicializa displayLimit de acordo com o select
+        displayLimit = limitSelect.value === 'all' ? Infinity : (parseInt(limitSelect.value, 10) || 10);
+        limitSelect.addEventListener('change', () => {
+            const val = limitSelect.value;
+            displayLimit = val === 'all' ? Infinity : (parseInt(val, 10) || 10);
+            renderVendedores();
+        });
+    }
+
     // Inicializar integração com planilhas se configurada
     if (PLANILHA_CONFIG.SHEET_ID) {
         initSheetsIntegration(PLANILHA_CONFIG.SHEET_ID, PLANILHA_CONFIG.API_KEY);
@@ -148,8 +161,9 @@ function renderVendedores() {
 
     // Ordenar vendedores por vendas (descendente) para mostrar posições
     const vendedoresOrdenados = [...vendedoresData].sort((a, b) => b.vendas - a.vendas);
+    const lista = Number.isFinite(displayLimit) ? vendedoresOrdenados.slice(0, displayLimit) : vendedoresOrdenados; // novo: aplica limite
 
-    vendedoresOrdenados.forEach((vendedor, index) => {
+    lista.forEach((vendedor, index) => {
         const lane = document.createElement('div');
         lane.className = `race-lane position-${index + 1}`;
         lane.id = `lane-${vendedor.id}`;
