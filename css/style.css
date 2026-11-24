@@ -1,0 +1,656 @@
+/* ==========================================================
+       TEMA CLARO & MINIMALISTA - HBM BRASIL
+       ========================================================== */
+    :root {
+      /* Superfícies e Fundos Claros */
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #f8fafc;
+
+      /* Bordas Sutis */
+      --border-light: #e2e8f0;
+      --border-subtle: #edf2f7;
+      --border-active: #cbd5e1;
+
+      /* Tipografia de Alto Contraste */
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+
+      /* Cores Institucionais HBM */
+      --hbm-navy: #0a1145;
+      --hbm-navy-light: #1e293b;
+      --hbm-red: #dc2626;
+      --hbm-red-light: #ef4444;
+      --hbm-red-subtle: #fee2e2;
+      --hbm-blue: #2563eb;
+      --hbm-blue-subtle: #eff6ff;
+
+      /* Metais do Pódio (Elegantes e Discretos) */
+      --podium-gold: #d97706;
+      --podium-gold-border: #f59e0b;
+      --podium-gold-bg: #fef3c7;
+
+      --podium-silver: #475569;
+      --podium-silver-border: #94a3b8;
+      --podium-silver-bg: #f1f5f9;
+
+      --podium-bronze: #b45309;
+      --podium-bronze-border: #d97706;
+      --podium-bronze-bg: #ffedd5;
+
+      /* Sombras Suaves */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.04), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+      --shadow-floating: 0 20px 35px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px 48px;
+    }
+
+    /* ==========================================================
+       CONTAINER PRINCIPAL E RESPONSIVIDADE NATIVA
+       ========================================================== */
+    .ranking-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* MODO DESKTOP / COMPUTADOR (PADRÃO >= 960px) */
+    @media (min-width: 960px) {
+      .ranking-card {
+        max-width: 1100px;
+        padding: 38px 46px;
+      }
+
+      .grid-content {
+        display: grid;
+        grid-template-columns: 440px 1fr;
+        gap: 38px;
+        align-items: start;
+      }
+    }
+
+    /* MODO TABLET / SMARTPHONE (PADRÃO < 960px) */
+    @media (max-width: 959px) {
+      .ranking-card {
+        max-width: 520px;
+        padding: 30px 20px;
+      }
+
+      .grid-content {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+    }
+
+    /* ==========================================================
+       CABEÇALHO
+       ========================================================== */
+    .header-box {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      /*background: var(--hbm-navy);*/
+      padding: 7px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      /*box-shadow: 0 4px 12px rgba(10, 17, 69, 0.15);*/
+    }
+
+    .logo-container img {
+      max-height: 78px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-fallback span {
+      color: var(--hbm-red-light);
+    }
+
+    .title-clean {
+      font-family: 'Outfit', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .title-clean .red-accent {
+      color: var(--hbm-red);
+    }
+
+    .badge-period {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .badge-period .sep {
+      color: var(--hbm-red);
+      font-weight: 800;
+    }
+
+    /* ==========================================================
+       PÓDIO (TOP 3) - MINIMALISTA & PRESTIGIADO
+       ========================================================== */
+    .podium-box {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-top: 32px;
+    }
+
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 1º Lugar (Centro, Elevado) */
+    .podium-slot.rank-1 {
+      order: 2;
+      width: 148px;
+      transform: translateY(-12px);
+      z-index: 3;
+    }
+
+    /* 2º Lugar (Esquerda) */
+    .podium-slot.rank-2 {
+      order: 1;
+      width: 120px;
+      z-index: 2;
+    }
+
+    /* 3º Lugar (Direita) */
+    .podium-slot.rank-3 {
+      order: 3;
+      width: 120px;
+      z-index: 2;
+    }
+
+    /* Ícone Minimalista de Coroa */
+    .crown-container {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .crown-clean-svg {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.25));
+    }
+
+    /* Moldura Circular Elegante */
+    .avatar-clean-ring {
+      position: relative;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .podium-slot.rank-1 .avatar-clean-ring {
+      width: 114px;
+      height: 114px;
+      border: 3.5px solid var(--podium-gold-border);
+    }
+
+    .podium-slot.rank-2 .avatar-clean-ring {
+      width: 90px;
+      height: 90px;
+      border: 3px solid var(--podium-silver-border);
+    }
+
+    .podium-slot.rank-3 .avatar-clean-ring {
+      width: 90px;
+      height: 90px;
+      border: 3px solid var(--podium-bronze-border);
+    }
+
+    .avatar-clean-clip {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-clean-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-clean-initials {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--hbm-navy);
+      background: #e2e8f0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .podium-slot.rank-1 .avatar-clean-initials {
+      font-size: 32px;
+      background: var(--podium-gold-bg);
+      color: #78350f;
+    }
+
+    .podium-slot.rank-2 .avatar-clean-initials {
+      font-size: 24px;
+      background: var(--podium-silver-bg);
+      color: #334155;
+    }
+
+    .podium-slot.rank-3 .avatar-clean-initials {
+      font-size: 24px;
+      background: var(--podium-bronze-bg);
+      color: #7c2d12;
+    }
+
+    /* Badge Numérico Discreto (1, 2, 3) */
+    .badge-rank-num {
+      position: absolute;
+      bottom: -2px;
+      right: 2px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .podium-slot.rank-1 .badge-rank-num {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      background: var(--podium-gold-border);
+      color: #ffffff;
+    }
+
+    .podium-slot.rank-2 .badge-rank-num {
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      background: var(--podium-silver-border);
+      color: #ffffff;
+    }
+
+    .podium-slot.rank-3 .badge-rank-num {
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      background: var(--podium-bronze-border);
+      color: #ffffff;
+    }
+
+    /* Textos do Pódio */
+    .podium-desc {
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .podium-title-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .podium-slot.rank-1 .podium-title-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .podium-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .podium-pill-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .podium-slot.rank-1 .podium-pill-metric {
+      background: var(--podium-gold-bg);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    /* ==========================================================
+       LISTA (4º AO 10º) - CLEAN & MINIMALISTA
+       ========================================================== */
+    .clean-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clean-row {
+      display: grid;
+      grid-template-columns: 40px 38px 1fr 130px;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 9px 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .clean-row:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-active);
+    }
+
+    /* Posição com linha indicadora limpa */
+    .row-col-rank {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .row-line-indicator {
+      width: 2.5px;
+      height: 18px;
+      background: var(--border-light);
+      border-radius: 2px;
+      transition: background 0.15s ease;
+    }
+
+    .clean-row:hover .row-line-indicator {
+      background: var(--hbm-red);
+    }
+
+    .clean-row:nth-child(1) .row-line-indicator {
+      background: var(--hbm-blue);
+    }
+
+    /* Avatar Pequeno */
+    .row-col-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-col-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .row-col-avatar .mini-initials {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Nome & Regional */
+    .row-col-name {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .row-person-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-person-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Barra de Progresso Fina e Minimalista */
+    .row-col-progress {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-val {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--hbm-navy);
+      transition: width 0.8s ease;
+    }
+
+    .clean-row:nth-child(even) .progress-bar-val {
+      background: var(--hbm-red);
+    }
+
+    .row-sales-count {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .row-sales-count span.lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================
+       RESUMO DE ESTATÍSTICAS (MINIMALISTA)
+       ========================================================== */
+    .stats-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+    }
+
+    .stat-card-item {
+      text-align: center;
+    }
+
+    .stat-label-text {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-value-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .stat-value-text.highlight {
+      color: var(--hbm-red);
+    }
+
+    /* ==========================================================
+       RODAPÉ
+       ========================================================== */
+    .footer-clean {
+      margin-top: 22px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .footer-brand-text {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .footer-brand-text strong {
+      color: var(--hbm-navy);
+      font-weight: 800;
+    }
+
+    .footer-time {
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* RESPONSIVIDADE MOBILE */
+    @media (max-width: 480px) {
+      .ranking-card {
+        border-radius: 20px;
+        padding: 24px 14px;
+      }
+
+      .title-clean {
+        font-size: 32px;
+      }
+
+      .podium-box {
+        gap: 8px;
+      }
+
+      .podium-slot.rank-1 {
+        width: 120px;
+      }
+
+      .podium-slot.rank-2,
+      .podium-slot.rank-3 {
+        width: 92px;
+      }
+
+      .podium-slot.rank-1 .avatar-clean-ring {
+        width: 96px;
+        height: 96px;
+      }
+
+      .podium-slot.rank-2 .avatar-clean-ring,
+      .podium-slot.rank-3 .avatar-clean-ring {
+        width: 76px;
+        height: 76px;
+      }
+
+      .clean-row {
+        grid-template-columns: 34px 34px 1fr 95px;
+        gap: 8px;
+        padding: 8px 10px;
+      }
+    }

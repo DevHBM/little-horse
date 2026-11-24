@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo • Ranking HBM Brasil</title>
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body>
+
+  <div class="admin-container">
+
+    <!-- 1. CABEÇALHO DO PAINEL ADMINISTRATIVO -->
+    <header class="admin-header-card">
+      <div class="brand-section">
+        <img src="logo.png" alt="HBM Brasil" class="logo-img" onerror="this.style.display='none';" />
+        <div class="header-titles">
+          <h1>Ranking HBM Brasil <span class="badge-admin-tag">Admin</span></h1>
+          <p>Gestão de Metas dos regionais</p>
+        </div>
+      </div>
+      <!--
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary" target="_blank" title="Abrir ranking em tela cheia">
+          🖥️ Ver Ranking Público ↗
+        </a>
+        <button type="button" class="btn btn-primary" onclick="loadFromSheetsManual()">
+          🔄 Sincronizar Agora
+        </button>
+  </div>-->
+    </header>
+
+    <!-- 2. STATUS DE SINCRONIZAÇÃO EM TEMPO REAL -->
+    <!-- <section class="sync-status-bar">
+      <div class="status-indicator-group">
+        <div class="pulse-dot" id="sync-dot"></div>
+        <span class="status-text" id="sync-status-msg">Conectado ao Google Sheets</span>
+      </div>
+
+      <div class="sync-details">
+        <span>Planilha: <strong id="active-sheet-id">Carregando...</strong></span>
+        <span>•</span>
+        <span id="last-sync-label">Última atualização: --:--:--</span>
+        <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="testConnectionFeedback()">
+          🔗 Testar Conexão
+        </button>
+        <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="exportDataJSON()">
+          📥 Baixar JSON
+        </button>
+      </div>
+    </section>-->
+
+    <!-- 3. CARDS DE KPIS GERAIS (ESTATÍSTICAS DA EQUIPE) -->
+    <section class="kpi-grid">
+      <!-- Card 1: Total de Vendas Realizadas -->
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Vendas Totais</span>
+          <span class="kpi-icon">📈</span>
+        </div>
+        <div class="kpi-value highlight-navy" id="kpi-total-sales">-</div>
+        <div class="kpi-subtext">Soma de todas as vendas da equipe</div>
+      </div>
+
+      <!-- Card 2: Meta Geral da Equipe -->
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Meta Geral</span>
+          <span class="kpi-icon">🎯</span>
+        </div>
+        <div class="kpi-value" id="kpi-total-target">-</div>
+        <div class="kpi-subtext" id="kpi-diff-target">Calculando diferença...</div>
+      </div>
+
+      <!-- Card 3: % de Atingimento Global -->
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Atingimento Global</span>
+          <span class="kpi-icon">📊</span>
+        </div>
+        <div class="kpi-value highlight-red" id="kpi-achievement-rate">0%</div>
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Líder Atual -->
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Líder Atual</span>
+          <span class="kpi-icon">🥇</span>
+        </div>
+        <div class="kpi-value" id="kpi-leader-name" style="font-size: 20px;">-</div>
+        <div class="kpi-subtext" id="kpi-leader-sales">- vendas registradas</div>
+      </div>
+    </section>
+
+    <!-- 4. TABELA ADMINISTRATIVA DETALHADA -->
+    <main class="admin-main-card">
+      <div class="table-toolbar">
+        <div class="table-title">
+          <span>Lista Completa de Consultores & Regionais</span>
+          <span id="consultant-count-pill"
+            style="font-size: 11px; font-weight: 700; background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 2px 8px; border-radius: 999px; color: var(--text-secondary);">-</span>
+        </div>
+
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Buscar por consultor ou regional..."
+            oninput="handleSearch()" />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="text-align: center; width: 50px;">Pos.</th>
+              <th>Consultor / Regional</th>
+              <th style="text-align: center;">Vendas</th>
+              <th style="text-align: center;">Meta</th>
+              <th>% Atingimento</th>
+              <th style="text-align: right;">Status da Meta</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                Carregando dados da planilha oficial...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- 5. CONFIGURAÇÃO RÁPIDA DA PLANILHA GOOGLE -->
+    <!-- <section class="settings-card">
+      <h2 class="settings-title">⚙️ Configurações da Planilha do Google Sheets</h2>
+      <p class="settings-desc">
+        Os dados são lidos em tempo real. Você pode alterar o ID da planilha ou a aba (GID) abaixo para testar outras
+        planilhas imediatamente. Para fixar permanentemente, altere o arquivo <code>config.js</code>.
+      </p>
+
+      <div class="settings-form-grid">
+        <div class="form-group">
+          <label class="form-label" for="input-sheet-id">ID da Planilha (Google Sheets)</label>
+          <input type="text" id="input-sheet-id" class="form-control"
+            placeholder="Ex: 109tr9R9fN0wLBjLYomoXdpTKzUN1C6Fjzafj5GTpRHY" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-sheet-gid">GID da Aba</label>
+          <input type="text" id="input-sheet-gid" class="form-control" placeholder="0" />
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-primary" onclick="saveCustomSheetConfig()">
+            Salvar & Testar
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetDefaultConfig()">
+            Restaurar Padrão
+          </button>
+          <a id="btn-open-sheets" href="#" target="_blank" class="btn btn-secondary" title="Abrir planilha no Google">
+            ↗ Abrir no Google
+          </a>
+        </div>
+      </div>
+    </section>-->
+
+  </div>
+
+  <!-- SCRIPTS MODULARES (CLEAN CODE) -->
+  <script src="config.js"></script>
+  <script src="js/sheets-api.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+
+</html>

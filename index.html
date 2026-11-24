@@ -1,79 +1,97 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Corrida dos Vendedores - Little Horse</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="container">
-      <header>
-        <img src="logo.png" alt="" height="100px" />
-        <h1>🏆 Ranking dos Regionais da HBM Brasil 🏆</h1>
-        <p>Acompanhe seus regionais!</p>
-      </header>
 
-      <!-- Aba da Corrida -->
-      <div id="race-tab" class="tab-content active">
-        <div class="race-field">
-          <!-- Linha de largada -->
-          <div class="start-line">
-            <div class="start-banner">LARGADA</div>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP 10 - Ranking de Consultores & Regionais | HBM Brasil</title>
 
-          <!-- Pista de corrida -->
-          <div class="race-track">
-            <div class="track-grass track-grass-top"></div>
+  <!-- Fontes Google Limpas e Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
 
-            <div class="track-lanes">
-              <div class="track-header">
-                <div class="classification-info">🏆 Posição</div>
-                <div class="vendor-info">Vendedores</div>
-                <div class="progress-info">Classificação</div>
-                <div class="sales-info">Vendas</div>
-              </div>
+  <!-- Estilos Modulares -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
 
-              <div id="race-lanes">
-                <!-- Os vendedores serão inseridos aqui via JavaScript -->
-              </div>
-            </div>
+<body>
 
-            <div class="track-grass track-grass-bottom"></div>
-          </div>
-          <!-- Controle de quantidade exibida -->
-          <div class="display-limit-control" style="margin: 10px 0">
-            <label for="display-limit" style="margin-right: 8px"
-              >Mostrar:</label
-            >
-            <select id="display-limit">
-              <option value="3">3</option>
-              <option value="5">5</option>
-              <option value="10" selected>10</option>
-              <option value="all">Todos</option>
-            </select>
-          </div>
-          <!-- Linha de chegada -->
-          <div class="finish-line">
-            <div class="finish-banner">CHEGADA</div>
-            <div class="checkered-flag">🏁</div>
-          </div>
+  <!-- CARTÃO PRINCIPAL DO RANKING (DESIGN CLARO & MINIMALISTA) -->
+  <main class="ranking-card" id="ranking-container">
+
+    <!-- CABEÇALHO -->
+    <header class="header-box">
+      <div class="logo-container">
+        <img src="logo.png" alt="HBM Brasil" id="hbm-logo-img"
+          onerror="this.style.display='none'; document.getElementById('hbm-logo-fallback').style.display='block';" />
+        <div id="hbm-logo-fallback" class="logo-fallback" style="display:none;">HBM <span>BRASIL</span></div>
+      </div>
+
+      <h1 class="title-clean">TOP <span class="red-accent">10</span></h1>
+
+      <div>
+        <div class="badge-period">
+          <span>Ranking de Consultores & Regionais</span>
+          <span class="sep">•</span>
+          <span id="current-month-badge">Novembro / 2026</span>
         </div>
       </div>
+    </header>
 
-      <div class="stats">
-        <div class="stat-card">
-          <h3>🥇 Líder</h3>
-          <p id="leader">-</p>
-        </div><!--
-        <div class="stat-card">
-          <h3>📈 Total de Vendas</h3>
-          <p id="totalSales">-</p>
-        </div>-->
-      </div>
+    <!-- GRID DO CONTEÚDO (Modo Story = 1 coluna | Modo TV = 2 colunas) -->
+    <div class="grid-content">
+
+      <!-- COLUNA 1: PÓDIO DOS 3 PRIMEIROS -->
+      <section class="podium-area">
+        <div class="podium-box" id="podium-area">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+
+        <!-- Mini Resumo de Estatísticas -->
+        <div class="stats-summary-row">
+          <div class="stat-card-item">
+            <div class="stat-label-text">Total Vendas</div>
+            <div class="stat-value-text" id="stat-total-sales">-</div>
+          </div>
+          <div class="stat-card-item">
+            <div class="stat-label-text">Líder Atual</div>
+            <div class="stat-value-text highlight" id="stat-leader-sales">-</div>
+          </div>
+          <div class="stat-card-item">
+            <div class="stat-label-text">Consultores</div>
+            <div class="stat-value-text" id="stat-total-count">-</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUNA 2: LISTA DE 4º AO 10º -->
+      <section class="list-area">
+        <div class="clean-list" id="rank-list-area">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+      </section>
+
     </div>
 
-    <script src="script-sheets.js"></script>
-    <script src="script-viewer.js"></script>
-  </body>
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer class="footer-clean">
+      <div class="footer-brand-text">
+        <strong>HBM Brasil</strong> • Proteção Patrimonial & Benefícios Mútuos
+      </div>
+      <div class="footer-time" id="last-sync-time">
+        Sincronizado • Atualizado às --:--:--
+      </div>
+    </footer>
+  </main>
+
+  <!-- SCRIPTS MODULARES (CLEAN CODE) -->
+  <script src="config.js"></script>
+  <script src="js/sheets-api.js"></script>
+  <script src="js/ranking.js"></script>
+
+</body>
+
 </html>
